@@ -1,0 +1,11 @@
+export type Platform = 'ozon' | 'wb'
+export type ProductId = 'A' | 'B'
+export type Base = { id: string; date: string; product: ProductId; qty: number; unitPrice: number }
+export type Receipt = Base & { type: 'receipt' }
+export type Sale = Base & { type: 'sale'; platform: Platform; commission: number; logistics: number; ads: number }
+export type Operation = Receipt | Sale
+export type Allocation = { receiptId: string; date: string; qty: number; unitPrice: number }
+export type CalculatedSale = Sale & { allocations: Allocation[]; revenue: number; cost: number; expenses: number; profit: number }
+export type StockLot = Receipt & { remaining: number }
+export type Ledger = { sales: CalculatedSale[]; lots: StockLot[] }
+export type Period = { from: string; to: string }
